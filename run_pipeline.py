@@ -73,7 +73,7 @@ def main():
     yt_url, ig_url = None, None
     if not args.dry_run and not args.demo:
         yt_url = upload_youtube(out_mp4, script_data, privacy=cfg.get("youtube_privacy", "public"))
-        ig_url = upload_instagram(os.environ.get("PUBLIC_VIDEO_URL", ""), script_data.get("ig_caption", ""))
+        ig_url = upload_instagram(os.environ.get("PUBLIC_VIDEO_URL", "") or out_mp4, script_data.get("ig_caption", ""))
 
     if not args.demo:
         if brief["topic"] not in history["used_topics"]:
