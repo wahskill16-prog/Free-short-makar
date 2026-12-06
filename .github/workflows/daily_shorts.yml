@@ -1,0 +1,109 @@
+name: Daily Free Competitor-Spy AI Shorts Autopilot
+
+on:
+  schedule:
+    # Runs daily at 8:00 AM IST (02:30 UTC). Edit if you want a different time.
+    - cron: "30 2 * * *"
+  workflow_dispatch:
+    inputs:
+      competitor_channels:
+        description: "Competitor YouTube Handles/URLs (comma-separated, e.g. @FactsMine,@stubbornfacts — blank uses config.json)"
+        required: false
+        default: ""
+      channel_mode:
+        description: "Language & Content Mode"
+        required: true
+        default: "hinglish_story"
+        type: choice
+        options:
+          - hinglish_story
+          - hinglish_viral
+          - hinglish_gaming
+          - english_facts
+      video_style:
+        description: "AI Visual Art Style (auto_match picks best style from competitor analysis)"
+        required: true
+        default: "auto_match"
+        type: choice
+        options:
+          - auto_match
+          - auto_rotate
+          - paper_cutout
+          - neon_cyberpunk
+          - 2d_vector
+          - 3d_pixar
+          - anime_manga
+          - dark_noir
+      custom_topic:
+        description: "Optional custom topic (leave blank for auto competitor-spy)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Dry run (render & download video without uploading)"
+        required: false
+        default: false
+        type: boolean
+
+permissions:
+  contents: write
+
+jobs:
+  build-and-post:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install FFmpeg & fonts
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core
+
+      - name: Install Python packages
+        run: pip install -r requirements.txt
+
+      - name: Run 5-Agent Competitor-Spy Pipeline
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
+          CARTESIA_API_KEY: ${{ secrets.CARTESIA_API_KEY }}
+          CARTESIA_VOICE_ID: ${{ secrets.CARTESIA_VOICE_ID }}
+          YOUTUBE_CLIENT_ID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          YOUTUBE_CLIENT_SECRET: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          YOUTUBE_REFRESH_TOKEN: ${{ secrets.YOUTUBE_REFRESH_TOKEN }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: |
+          COMP="${{ github.event.inputs.competitor_channels || '' }}"
+          MODE="${{ github.event.inputs.channel_mode || 'hinglish_story' }}"
+          STYLE="${{ github.event.inputs.video_style || 'auto_match' }}"
+          TOPIC="${{ github.event.inputs.custom_topic || '' }}"
+          DRY_FLAG=""
+          if [ "${{ github.event.inputs.dry_run }}" = "true" ]; then
+            DRY_FLAG="--dry-run"
+          fi
+          python3 run_pipeline.py --mode "$MODE" --style "$STYLE" --competitors "$COMP" --topic "$TOPIC" $DRY_FLAG
+
+      - name: Save Short MP4 & Caption as Downloadable Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: daily-short-${{ github.run_number }}
+          path: |
+            output/short.mp4
+            output/caption.txt
+            output/metadata.json
+          retention-days: 7
+
+      - name: Save topic & style history so videos never repeat
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add data/history.json
+          git diff --staged --quiet || git commit -m "chore: update used topics and style rotation"
+          git push

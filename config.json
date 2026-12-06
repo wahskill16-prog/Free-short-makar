@@ -1,0 +1,99 @@
+{
+  "channel_mode": "hinglish_viral",
+  "style": "auto_rotate",
+  "youtube_privacy": "public",
+  "styles": {
+    "paper_cutout": {
+      "label": "Paper Cutout Craft",
+      "art_prompt_prefix": "layered 3D paper cutout diorama craft art, tactile colored paper layers, soft studio shadows, rich depth, dramatic lighting, vertical 9:16 composition, no text, no letters, no watermark:",
+      "accent_hex": "#F59E0B",
+      "bg_hex": "#1A1612"
+    },
+    "neon_cyberpunk": {
+      "label": "Neon Cyberpunk",
+      "art_prompt_prefix": "vibrant cyberpunk neon synthwave digital art illustration, glowing electric cyan and magenta rim lighting, dark moody futuristic atmosphere, ultra crisp detail, vertical 9:16 composition, no text, no letters, no watermark:",
+      "accent_hex": "#38BDF8",
+      "bg_hex": "#080D1A"
+    },
+    "2d_vector": {
+      "label": "2D Animated Vector",
+      "art_prompt_prefix": "modern 2D flat vector animation illustration, Kurzgesagt inspired clean bold shapes, vibrant colors, expressive lighting, clean crisp edges, vertical 9:16 composition, no text, no letters, no watermark:",
+      "accent_hex": "#A78BFA",
+      "bg_hex": "#111024"
+    },
+    "3d_pixar": {
+      "label": "3D Stylized Render",
+      "art_prompt_prefix": "stylized 3D animated movie frame, Pixar and claymation inspired soft volumetric studio lighting, rich vivid colors, expressive cinematic depth of field, vertical 9:16 composition, no text, no letters, no watermark:",
+      "accent_hex": "#FB7185",
+      "bg_hex": "#16121C"
+    },
+    "anime_manga": {
+      "label": "Cinematic Anime",
+      "art_prompt_prefix": "high contrast Japanese cinematic anime key visual, dramatic cel shading, glowing energy effects, Makoto Shinkai sky lighting, ultra sharp vertical 9:16 composition, no text, no letters, no watermark:",
+      "accent_hex": "#F43F5E",
+      "bg_hex": "#120C14"
+    },
+    "dark_noir": {
+      "label": "Dark Cinematic Noir",
+      "art_prompt_prefix": "moody dark graphic novel noir illustration, high contrast shadows, dramatic golden rim light, sleek minimalist storytelling aesthetic, vertical 9:16 composition, no text, no letters, no watermark:",
+      "accent_hex": "#D6A85C",
+      "bg_hex": "#101114"
+    }
+  },
+  "modes": {
+    "hinglish_viral": {
+      "language": "Punchy conversational Hinglish (Hindi written in English script, youth viral Reels/Shorts tone)",
+      "niche": "Trending viral India news, shocking facts, AI/tech hacks, viral internet stories, and pop culture",
+      "voice": "hi-IN-MadhurNeural",
+      "voice_rate": "+8%",
+      "brand_name": "WAHSKILL.",
+      "cta": "Tumhara kya opinion hai? Comment karo aur follow karo!",
+      "rss_feeds": [
+        "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en",
+        "https://news.google.com/rss/search?q=viral+OR+trending+India+tech+OR+AI+OR+internet&hl=en-IN&gl=IN&ceid=IN:en",
+        "https://news.google.com/rss/search?q=weird+facts+OR+science+shocking+discovery&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    "hinglish_gaming": {
+      "language": "Hinglish (Hindi written in English script, Indian gamer tone)",
+      "niche": "Trending mobile gaming (BGMI, Free Fire, CODM, GTA 6) and gaming updates for young Indians",
+      "voice": "hi-IN-MadhurNeural",
+      "voice_rate": "+8%",
+      "brand_name": "WAHSKILL.",
+      "cta": "Comment mein batao \u2014 aur follow karo!",
+      "rss_feeds": [
+        "https://news.google.com/rss/search?q=BGMI+OR+Free+Fire+OR+COD+Mobile+OR+GTA+6+India&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    },
+    "english_facts": {
+      "language": "Crisp punchy US English, documentary/What-If storytelling style",
+      "niche": "Mind-blowing science, space, history, or tech downfall stories for US Shorts audience",
+      "voice": "en-US-AndrewNeural",
+      "voice_rate": "+6%",
+      "brand_name": "WHAT IF LAB",
+      "cta": "Would you survive? Comment below!",
+      "rss_feeds": [
+        "https://news.google.com/rss/search?q=space+discovery+OR+science+breakthrough&hl=en-US&gl=US&ceid=US:en",
+        "https://news.google.com/rss/search?q=tech+company+history+OR+startup+failure&hl=en-US&gl=US&ceid=US:en"
+      ]
+    },
+    "hinglish_story": {
+      "language": "Emotional gripping Hindi/Hinglish storytelling style (short punchy sentences, cinematic story hook, relatable desi feel)",
+      "niche": "Gripping 30-second moral/mystery/true-life Hindi stories and mind-bending life lessons for Instagram Reels & YouTube Shorts",
+      "voice": "hi-IN-MadhurNeural",
+      "voice_rate": "+4%",
+      "cartesia_language": "hi",
+      "brand_name": "WAHSKILL.",
+      "cta": "Kahani kaisi lagi? Comment mein batao aur follow karo!",
+      "rss_feeds": [
+        "https://news.google.com/rss?hl=en-IN&gl=IN&ceid=IN:en",
+        "https://news.google.com/rss/search?q=inspiring+true+story+OR+amazing+mystery+India&hl=en-IN&gl=IN&ceid=IN:en"
+      ]
+    }
+  },
+  "cartesia_default_voice_id": "a0e99841-438c-4a64-b679-ae501e7d6091",
+  "competitor_channels": [
+    "@FactsMine",
+    "@stubbornfacts"
+  ]
+}
